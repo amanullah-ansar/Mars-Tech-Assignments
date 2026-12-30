@@ -3,77 +3,180 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M.A.M. Amanullah — AI &amp; Cyber Security Portfolio</title>
+  <meta name="description" content="Futuristic Personal Portfolio — Full-Stack Development, AI & Cyber Security" />
+  <meta name="keywords" content="Portfolio, Web Developer, HTML5, CSS3, JavaScript" />
+  <title>Portfolio — [Your Name]</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <header class="hero">
-    <nav class="nav">
-      <div class="logo">Amanullah<span>.</span></div>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-      </div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="header">
+    <nav class="nav container" aria-label="Primary Navigation">
+      <a href="#hero" class="logo">&lt;<span>[Brand]</span>/&gt;</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </nav>
-    <div class="hero-content">
-      <span class="badge">AI &amp; Cyber Security Student · Mars Tech Campus</span>
-      <h1>Hi, I'm <span>M.A.M. Amanullah</span></h1>
-      <p>Aspiring Ethical Hacker &amp; Machine Learning Enthusiast exploring Python, Network Security, Full-Stack Web Development, and Smart Secure Systems.</p>
-      <div class="cta-group">
-        <a class="btn primary" href="https://github.com/amanullah-ansar" target="_blank" rel="noopener">GitHub Profile</a>
-        <a class="btn secondary" href="https://www.linkedin.com/in/amanullah-ansar" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </div>
   </header>
 
-  <main class="container">
-    <section id="about" class="section">
-      <h2>About Me</h2>
-      <p class="lead">I am an Artificial Intelligence &amp; Cyber Security student at Mars Tech Campus passionate about building intelligent machine learning models, secure web applications, and ethical hacking tools.</p>
-    </section>
-
-    <section id="skills" class="section">
-      <h2>Technical Skills</h2>
-      <div class="grid">
-        <div class="card"><h3>Cyber Security &amp; C</h3><p>C Programming, Network Security, Linux, OSINT, Ethical Hacking Fundamentals</p></div>
-        <div class="card"><h3>AI &amp; Machine Learning</h3><p>Python, Pandas, Scikit-Learn, Regression, Classification, Clustering</p></div>
-        <div class="card"><h3>Web &amp; Backend</h3><p>HTML5, CSS3, Bootstrap 5, PHP, MySQL, Flask</p></div>
+  <main>
+    <!-- 1. Hero -->
+    <section id="hero" class="hero container reveal">
+      <span class="pill">[Your Role / Specialization]</span>
+      <h1>Building Futuristic <span>Digital Experiences</span></h1>
+      <p class="hero-sub">Hi, I'm <strong>[Your Name]</strong> — <span id="typingText"></span></p>
+      <div class="cta-row">
+        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+        <a href="#contact" class="btn btn-glass">Get In Touch</a>
       </div>
     </section>
 
-    <section id="projects" class="section">
-      <h2>Featured Projects</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>CKD Prediction (ML)</h3>
-          <p>Multi-model classification pipeline (Random Forest, SVM, Logistic Regression) predicting Chronic Kidney Disease.</p>
+    <!-- 2. About Me -->
+    <section id="about" class="section container reveal">
+      <h2 class="sec-title">About <span>Me</span></h2>
+      <div class="glass-card">
+        <p>[Write your personal introduction here. Describe your passion for technology, problem-solving approach, and the domains you focus on.]</p>
+      </div>
+    </section>
+
+    <!-- 3. Technical Skills -->
+    <section id="skills" class="section container reveal">
+      <h2 class="sec-title">Technical <span>Skills</span></h2>
+      <div class="grid-3">
+        <div class="glass-card skill-card">
+          <h3>Frontend</h3>
+          <div class="skill-bar"><span>HTML5 / CSS3</span><div class="track"><div class="fill" data-width="95%"></div></div></div>
+          <div class="skill-bar"><span>Vanilla JavaScript</span><div class="track"><div class="fill" data-width="90%"></div></div></div>
         </div>
-        <div class="card">
-          <h3>Grama Niladhari CRUD</h3>
-          <p>Full PHP &amp; MySQL citizen management system with registration, search, update, and delete.</p>
+        <div class="glass-card skill-card">
+          <h3>Programming &amp; AI</h3>
+          <div class="skill-bar"><span>Python / ML</span><div class="track"><div class="fill" data-width="88%"></div></div></div>
+          <div class="skill-bar"><span>C Programming</span><div class="track"><div class="fill" data-width="85%"></div></div></div>
         </div>
-        <div class="card">
-          <h3>Clustering Suite</h3>
-          <p>Unsupervised learning implementations: Mean Shift, Spectral, DBSCAN, HDBSCAN, OPTICS, and BIRCH.</p>
+        <div class="glass-card skill-card">
+          <h3>Security &amp; Tools</h3>
+          <div class="skill-bar"><span>Linux / Networking</span><div class="track"><div class="fill" data-width="82%"></div></div></div>
+          <div class="skill-bar"><span>Git &amp; GitHub</span><div class="track"><div class="fill" data-width="90%"></div></div></div>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section contact-box">
-      <h2>Connect With Me</h2>
-      <p>Open to collaborations, internships, and security/AI projects.</p>
-      <div class="cta-group">
-        <a class="btn primary" href="https://github.com/amanullah-ansar" target="_blank" rel="noopener">github.com/amanullah-ansar</a>
-        <a class="btn secondary" href="https://www.linkedin.com/in/amanullah-ansar" target="_blank" rel="noopener">linkedin.com/in/amanullah-ansar</a>
+    <!-- 4. Experience -->
+    <section id="experience" class="section container reveal">
+      <h2 class="sec-title">Experience <span>Timeline</span></h2>
+      <div class="timeline">
+        <div class="glass-card timeline-item">
+          <span class="time">[Year – Present]</span>
+          <h3>[Role Title] · [Organization]</h3>
+          <p>[Describe your key responsibilities, projects, and technical contributions.]</p>
+        </div>
+        <div class="glass-card timeline-item">
+          <span class="time">[Year – Year]</span>
+          <h3>[Previous Role] · [Organization]</h3>
+          <p>[Describe your earlier experience or internship work.]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Projects -->
+    <section id="projects" class="section container reveal">
+      <h2 class="sec-title">Featured <span>Projects</span></h2>
+      <div class="filter-bar" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="ai">AI / ML</button>
+        <button class="filter-btn" data-filter="sec">Security</button>
+      </div>
+      <div class="grid-3" id="projectGrid">
+        <article class="glass-card project-card" data-cat="web">
+          <div class="proj-thumb">WEB</div>
+          <h3>[Project Title 01]</h3>
+          <p>[Short description of your responsive web application.]</p>
+          <div class="proj-links">
+            <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a href="#hero">Live Demo</a>
+          </div>
+        </article>
+        <article class="glass-card project-card" data-cat="ai">
+          <div class="proj-thumb">AI / ML</div>
+          <h3>[Project Title 02]</h3>
+          <p>[Short description of your machine learning or data project.]</p>
+          <div class="proj-links">
+            <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a href="#hero">Live Demo</a>
+          </div>
+        </article>
+        <article class="glass-card project-card" data-cat="sec">
+          <div class="proj-thumb">SEC</div>
+          <h3>[Project Title 03]</h3>
+          <p>[Short description of your cyber security or systems project.]</p>
+          <div class="proj-links">
+            <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a href="#hero">Live Demo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Education -->
+    <section id="education" class="section container reveal">
+      <h2 class="sec-title">Education &amp; <span>Certifications</span></h2>
+      <div class="grid-2">
+        <div class="glass-card">
+          <h3>[Degree / Diploma Name]</h3>
+          <p>[Institution Name] · [Year]</p>
+        </div>
+        <div class="glass-card">
+          <h3>[Certification Name]</h3>
+          <p>[Issuing Organization] · [Year]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Services -->
+    <section id="services" class="section container reveal">
+      <h2 class="sec-title">Technical <span>Services</span></h2>
+      <div class="grid-3">
+        <div class="glass-card"><h3>Web Development</h3><p>Responsive, accessible, high-performance websites using modern HTML5, CSS3, and JavaScript.</p></div>
+        <div class="glass-card"><h3>Machine Learning</h3><p>Data preprocessing, predictive modeling, and evaluation pipelines.</p></div>
+        <div class="glass-card"><h3>Security Auditing</h3><p>Basic vulnerability assessment, network analysis, and secure coding reviews.</p></div>
+      </div>
+    </section>
+
+    <!-- 8. Contact -->
+    <section id="contact" class="section container reveal">
+      <h2 class="sec-title">Contact <span>Me</span></h2>
+      <div class="glass-card contact-card">
+        <form id="contactForm" class="contact-form">
+          <input type="text" id="cName" placeholder="Your Name" required />
+          <input type="email" id="cEmail" placeholder="Your Email" required />
+          <textarea id="cMsg" rows="4" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="formStatus" class="form-status" aria-live="polite"></p>
+        </form>
+        <div class="socials">
+          <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:your.email@example.com">Email</a>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- 9. Footer -->
   <footer class="footer">
-    <p>&copy; 2026 M.A.M. Amanullah · Built with HTML5, CSS3 &amp; JavaScript</p>
+    <p>&copy; <span id="year"></span> [Your Name]. Built with HTML5, CSS3 &amp; Vanilla JS.</p>
   </footer>
+
+  <button id="backToTop" class="back-top" aria-label="Back to top">&uarr;</button>
   <script src="./script.js"></script>
 </body>
 </html>
