@@ -3,112 +3,198 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Open Source Intelligence (OSINT): Techniques, Tools, Practical Investigation, Cybersecurity Applications, and Ethical Considerations" />
-  <title>Open Source Intelligence (OSINT): Techniques, Tools, and Ethical Cyber Investigations</title>
+  <meta name="description" content="Open Source Intelligence (OSINT): Methodologies, Reconnaissance Frameworks, Tooling, Practical Investigation, and Defensive Attack Surface Management" />
+  <title>Open Source Intelligence (OSINT): Methodologies, Correlation, and Defensive Attack Surface Management</title>
   <style>
     * { box-sizing: border-box; }
-    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #050814; color: #e2e8f0; margin: 0; padding: 28px 16px; line-height: 1.78; }
-    article { max-width: 900px; margin: 0 auto; background: #0f172a; border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 16px; overflow: hidden; }
-    .hero-img { width: 100%; height: 280px; object-fit: cover; display: block; border-bottom: 1px solid rgba(56, 189, 248, 0.2); }
-    .content { padding: 38px; }
-    .tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: #38bdf8; font-size: 0.8rem; font-weight: 700; margin-bottom: 12px; }
-    h1 { color: #fff; margin: 0 0 10px; font-size: 2.05rem; line-height: 1.25; }
-    h2 { color: #38bdf8; margin-top: 34px; font-size: 1.4rem; border-bottom: 1px solid #1e293b; padding-bottom: 6px; }
-    h3 { color: #7dd3fc; margin-top: 20px; font-size: 1.1rem; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #040711; color: #e2e8f0; margin: 0; padding: 28px 16px; line-height: 1.78; }
+    article { max-width: 960px; margin: 0 auto; background: #0b1222; border: 1px solid rgba(34, 211, 238, 0.22); border-radius: 16px; overflow: hidden; }
+    .hero-img { width: 100%; height: 290px; object-fit: cover; display: block; border-bottom: 1px solid rgba(34, 211, 238, 0.22); }
+    .content { padding: 40px; }
+    .tag { display: inline-block; padding: 5px 14px; border-radius: 999px; background: rgba(34, 211, 238, 0.12); color: #22d3ee; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 12px; }
+    h1 { color: #fff; margin: 0 0 10px; font-size: 2.1rem; line-height: 1.25; }
+    h2 { color: #22d3ee; margin-top: 38px; font-size: 1.38rem; border-bottom: 1px solid #1e293b; padding-bottom: 6px; }
+    h3 { color: #7dd3fc; margin-top: 22px; font-size: 1.08rem; }
     .meta { color: #94a3b8; font-size: 0.9rem; margin-bottom: 24px; }
-    .inline-img { width: 100%; border-radius: 12px; margin: 20px 0; border: 1px solid #1f2937; }
-    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.92rem; }
-    th, td { border: 1px solid #1e293b; padding: 10px 12px; text-align: left; }
-    th { background: #111827; color: #38bdf8; }
+    .callout { background: rgba(34, 211, 238, 0.07); border-left: 4px solid #22d3ee; padding: 14px 18px; border-radius: 8px; margin: 18px 0; }
+    .diagram-box { background: #070c18; border: 1px solid #1e293b; border-radius: 12px; padding: 18px; margin: 22px 0; text-align: center; }
+    .diagram-cap { color: #94a3b8; font-size: 0.84rem; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.9rem; }
+    th, td { border: 1px solid #1e293b; padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #0f172a; color: #22d3ee; }
+    pre { background: #050811; border: 1px solid #1e293b; border-radius: 10px; padding: 14px 16px; overflow-x: auto; color: #a5f3fc; font-size: 0.88rem; line-height: 1.55; }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; font-size: 0.88em; }
+    pre code { background: none; padding: 0; }
     ul, ol { padding-left: 22px; }
     li { margin-bottom: 8px; }
-    .callout { background: rgba(56, 189, 248, 0.08); border-left: 4px solid #38bdf8; padding: 14px 18px; border-radius: 8px; margin: 20px 0; }
-    code { background: #1e293b; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; font-size: 0.9em; }
-    @media (max-width: 640px) { .content { padding: 22px; } h1 { font-size: 1.6rem; } }
+    .inline-img { width: 100%; border-radius: 12px; margin: 20px 0; border: 1px solid #1e293b; }
+    @media (max-width: 640px) { .content { padding: 20px; } h1 { font-size: 1.55rem; } }
   </style>
 </head>
 <body>
   <article>
-    <img class="hero-img" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop" alt="Open Source Intelligence Cyber Security" />
+    <img class="hero-img" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop" alt="Cybersecurity Operations & OSINT Research" />
     <div class="content">
-      <span class="tag">CYBERSECURITY RESEARCH · OSINT</span>
-      <h1>Open Source Intelligence (OSINT): Techniques, Tools, and Ethical Cyber Investigations</h1>
+      <span class="tag">CYBERSECURITY RESEARCH · TA0043 RECONNAISSANCE</span>
+      <h1>Open Source Intelligence (OSINT): Methodologies, Multi-Source Correlation, and Defensive Attack Surface Management</h1>
       <div class="meta">By <strong>M.A.M. Amanullah</strong> · Cyber Security Track · Mars Tech Campus</div>
 
-      <h2>1. Introduction</h2>
-      <p>Open Source Intelligence (OSINT) refers to the systematic collection, analysis, and correlation of publicly available information to produce actionable intelligence. Unlike classified or covert intelligence, OSINT relies exclusively on open sources such as public websites, DNS records, social media platforms, government registries, and academic publications.</p>
-      <p>In modern cybersecurity, OSINT is essential for both defensive and offensive security operations. Security researchers, threat intelligence analysts, and digital investigators use OSINT to map organizational attack surfaces, detect exposed credentials, and investigate cyber threats without interacting directly with target systems.</p>
+      <h2>1. Executive Summary</h2>
+      <p>Modern threat actors rarely begin an intrusion by firing exploits blindly at a perimeter. Instead, they spend substantial effort mapping public infrastructure, employee footprints, exposed metadata, and third-party service dependencies using Open Source Intelligence (OSINT). Mapped to <strong>MITRE ATT&amp;CK Tactic TA0043 (Reconnaissance)</strong>, publicly accessible data frequently provides the exact context required to craft targeted phishing campaigns or pinpoint misconfigured cloud assets (MITRE, 2024). This research post examines the intelligence lifecycle, passive versus active collection boundaries, technical tooling, a reproducible passive investigation on an authorized test domain (<code>example.com</code>), and defensive strategies for reducing organizational exposure.</p>
 
-      <h2>2. OSINT Techniques (Passive vs. Active Reconnaissance)</h2>
-      <div class="callout">
-        <strong>Passive vs. Active Reconnaissance:</strong> Passive reconnaissance gathers data from third-party public sources (e.g., WHOIS, Shodan, search engines) without sending packets to the target. Active reconnaissance directly probes the target (e.g., port scanning) and requires explicit authorization.
+      <h2>2. Introduction to Open Source Intelligence</h2>
+      <p>Open Source Intelligence (OSINT) is defined as intelligence produced from publicly available information that is collected, exploited, and disseminated in a timely manner to address a specific intelligence requirement (NIST, 2012). Unlike signals intelligence (SIGINT) or human intelligence (HUMINT), OSINT relies exclusively on open, non-classified sources: DNS registries, Certificate Transparency (CT) logs, search engine indexes, public code repositories, social media platforms, and government filings.</p>
+      <p>In defensive cybersecurity, OSINT enables Security Operations Centers (SOCs) and red teams to view an organization through an adversary's lens—identifying shadow IT, leaked API keys, and forgotten subdomains before they are weaponized.</p>
+
+      <h2>3. OSINT Fundamentals and the Intelligence Lifecycle</h2>
+      <p>Effective OSINT is not ad-hoc Googling; it follows the structured five-phase intelligence lifecycle: <strong>Direction &amp; Planning</strong>, <strong>Collection</strong>, <strong>Processing</strong>, <strong>Analysis &amp; Correlation</strong>, and <strong>Dissemination &amp; Feedback</strong>.</p>
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 110" width="100%" role="img" aria-label="OSINT Intelligence Lifecycle Diagram">
+          <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#22d3ee"/></marker></defs>
+          <rect x="10" y="25" width="125" height="55" rx="8" fill="#0f172a" stroke="#22d3ee"/>
+          <text x="72" y="57" fill="#e2e8f0" font-size="13" text-anchor="middle">1. Planning</text>
+          <line x1="135" y1="52" x2="160" y2="52" stroke="#22d3ee" stroke-width="2" marker-end="url(#arr)"/>
+          <rect x="165" y="25" width="125" height="55" rx="8" fill="#0f172a" stroke="#22d3ee"/>
+          <text x="227" y="57" fill="#e2e8f0" font-size="13" text-anchor="middle">2. Collection</text>
+          <line x1="290" y1="52" x2="315" y2="52" stroke="#22d3ee" stroke-width="2" marker-end="url(#arr)"/>
+          <rect x="320" y="25" width="125" height="55" rx="8" fill="#0f172a" stroke="#22d3ee"/>
+          <text x="382" y="57" fill="#e2e8f0" font-size="13" text-anchor="middle">3. Processing</text>
+          <line x1="445" y1="52" x2="470" y2="52" stroke="#22d3ee" stroke-width="2" marker-end="url(#arr)"/>
+          <rect x="475" y="25" width="125" height="55" rx="8" fill="#0f172a" stroke="#22d3ee"/>
+          <text x="537" y="57" fill="#e2e8f0" font-size="13" text-anchor="middle">4. Correlation</text>
+          <line x1="600" y1="52" x2="625" y2="52" stroke="#22d3ee" stroke-width="2" marker-end="url(#arr)"/>
+          <rect x="630" y="25" width="120" height="55" rx="8" fill="#0f172a" stroke="#22d3ee"/>
+          <text x="690" y="57" fill="#e2e8f0" font-size="13" text-anchor="middle">5. Reporting</text>
+        </svg>
+        <div class="diagram-cap">Figure 1: Structured five-phase OSINT intelligence lifecycle.</div>
       </div>
-      <ul>
-        <li><strong>Search Engine Intelligence:</strong> Using advanced search operators (Google Dorking) such as <code>site:</code>, <code>filetype:</code>, and <code>inurl:</code> to locate exposed documents or configuration files.</li>
-        <li><strong>Social Media Intelligence (SOCMINT):</strong> Analyzing public profiles, posts, and username reuse across platforms to assess digital footprints.</li>
-        <li><strong>Domain &amp; DNS Intelligence:</strong> Inspecting WHOIS ownership, MX/TXT/SPF records, and certificate transparency logs to map infrastructure.</li>
-        <li><strong>IP Address Intelligence:</strong> Identifying ASN ownership, geolocation, and open services via passive internet-wide scanners.</li>
-        <li><strong>Website &amp; Technology Fingerprinting:</strong> Identifying CMS platforms, web servers, and frameworks from public HTTP headers or HTML source.</li>
-        <li><strong>Metadata Analysis:</strong> Extracting author names, software versions, and timestamps from public PDFs and images using tools like ExifTool.</li>
-        <li><strong>Public Information Gathering:</strong> Reviewing job postings, press releases, and public code repositories to understand an organization's technology stack.</li>
-      </ul>
 
-      <img class="inline-img" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&auto=format&fit=crop" alt="OSINT Data Correlation" />
-
-      <h2>3. Popular OSINT Tools</h2>
+      <h2>4. Passive vs. Active Reconnaissance</h2>
+      <p>Distinguishing passive from active reconnaissance is critical for both operational stealth and legal authorization (OWASP, 2023).</p>
       <table>
         <thead>
-          <tr><th>Tool</th><th>Purpose</th><th>Practical Application</th></tr>
+          <tr><th>Dimension</th><th>Passive Reconnaissance (OSINT)</th><th>Active Reconnaissance</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Maltego</strong></td><td>Visual link analysis</td><td>Maps relationships between domains, emails, IPs, and social profiles.</td></tr>
-          <tr><td><strong>SpiderFoot</strong></td><td>Automated OSINT</td><td>Queries 200+ public data sources for domain and IP intelligence.</td></tr>
-          <tr><td><strong>theHarvester</strong></td><td>Email &amp; subdomain recon</td><td>Collects public emails, subdomains, and hosts from search engines.</td></tr>
-          <tr><td><strong>Shodan</strong></td><td>Internet device search</td><td>Finds internet-facing servers, open ports, and service banners passively.</td></tr>
-          <tr><td><strong>WHOIS</strong></td><td>Domain registration lookup</td><td>Retrieves registrar, creation/expiry dates, and name servers.</td></tr>
-          <tr><td><strong>Google Dorking</strong></td><td>Search operator queries</td><td>Discovers publicly indexed sensitive files or misconfigured portals.</td></tr>
-          <tr><td><strong>OSINT Framework</strong></td><td>Categorized directory</td><td>Organizes free OSINT tools by intelligence category.</td></tr>
-          <tr><td><strong>Sherlock</strong></td><td>Username enumeration</td><td>Checks username availability across hundreds of public social networks.</td></tr>
+          <tr><td><strong>Target Interaction</strong></td><td>Zero direct packets sent to target infrastructure.</td><td>Direct probing (e.g., SYN scans, HTTP fuzzing).</td></tr>
+          <tr><td><strong>Data Sources</strong></td><td>WHOIS, CT logs, Shodan cache, search engines, public repos.</td><td>Live target ports, banners, TLS handshakes, responses.</td></tr>
+          <tr><td><strong>Detection Risk</strong></td><td>Effectively undetectable by target IDS/firewall logs.</td><td>Logged by target WAF, IDS/IPS, and SIEM.</td></tr>
+          <tr><td><strong>Authorization</strong></td><td>Uses public third-party data (must still obey privacy laws).</td><td>Strictly requires written Rules of Engagement (RoE).</td></tr>
         </tbody>
       </table>
 
-      <h2>4. Practical Demonstration (Authorized Test Target: <code>example.com</code>)</h2>
-      <p><strong>Investigation Objective:</strong> Perform passive reconnaissance on the IANA-reserved test domain <code>example.com</code> to identify public DNS, registrar, and technology details without touching the server.</p>
-      <ol>
-        <li><strong>Tools Used:</strong> <code>whois</code>, <code>dig</code>, and browser developer tools.</li>
-        <li><strong>Step 1 — WHOIS Lookup:</strong> Running <code>whois example.com</code> reveals IANA reservation details, registrar status, and authoritative name servers (<code>a.iana-servers.net</code>, <code>b.iana-servers.net</code>).</li>
-        <li><strong>Step 2 — DNS Enumeration:</strong> Running <code>dig example.com A</code> and <code>dig example.com TXT</code> shows public IPv4 routing and DNS configuration without active scanning.</li>
-        <li><strong>Step 3 — Security Implications:</strong> Even simple public records reveal hosting providers and mail configurations. Organizations should regularly audit public DNS and remove stale records.</li>
-      </ol>
-
-      <img class="inline-img" src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&auto=format&fit=crop" alt="Security Investigation" />
-
-      <h2>5. OSINT in Cybersecurity</h2>
+      <h2>5. OSINT Methodologies and Investigation Techniques</h2>
       <ul>
-        <li><strong>Threat Intelligence:</strong> Tracking threat actor infrastructure, malicious domains, and IOCs.</li>
-        <li><strong>Attack Surface Discovery:</strong> Identifying forgotten subdomains and exposed cloud buckets before attackers do.</li>
-        <li><strong>Phishing Detection:</strong> Monitoring newly registered lookalike domains targeting an organization.</li>
-        <li><strong>Digital Footprint Analysis:</strong> Auditing employee and executive exposure on public platforms.</li>
-        <li><strong>Vulnerability Assessment:</strong> Identifying outdated public-facing software banners passively.</li>
-        <li><strong>Cybersecurity Awareness:</strong> Training staff on oversharing risks on social media.</li>
+        <li><strong>Search Engine Intelligence (Google Dorking):</strong> Leveraging operators (<code>site:</code>, <code>filetype:pdf</code>, <code>inurl:admin</code>, <code>intitle:"index of"</code>) to uncover inadvertently indexed backups or portals.</li>
+        <li><strong>Domain, DNS &amp; Certificate Transparency (CT):</strong> Querying <code>MX</code>, <code>TXT</code> (SPF/DMARC), and <code>NS</code> records alongside public CT logs (<code>crt.sh</code>) to discover subdomains without brute-forcing.</li>
+        <li><strong>IP &amp; ASN Intelligence:</strong> Mapping IP blocks to Autonomous System Numbers (ASNs) and cloud providers via BGP/WHOIS data.</li>
+        <li><strong>Technology Fingerprinting:</strong> Inspecting public HTTP headers, JavaScript libraries, and cookies using Wappalyzer to identify software stacks.</li>
+        <li><strong>Metadata &amp; Document Analysis:</strong> Extracting software versions, internal usernames, and file paths from public PDFs/DOCX files via ExifTool.</li>
+        <li><strong>SOCMINT &amp; Identity Correlation:</strong> Cross-referencing public handles, email formats, and developer commits across public platforms.</li>
       </ul>
 
-      <h2>6. Ethical and Legal Considerations</h2>
-      <p>Responsible OSINT practitioners must respect privacy, obtain proper authorization before conducting targeted assessments, and comply with data protection laws (such as GDPR). Public availability does not grant permission to harass, dox, or access private systems.</p>
+      <h2>6. Advanced OSINT Tools and Technical Capabilities</h2>
+      <table>
+        <thead>
+          <tr><th>Tool</th><th>Category</th><th>Technical Capability &amp; Intelligence Revealed</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>theHarvester</strong></td><td>Domain / Email</td><td>Aggregates emails, subdomains, and IPs from search engines and CT logs.</td></tr>
+          <tr><td><strong>WHOIS / RDAP</strong></td><td>Registration</td><td>Exposes registrar, registration dates, abuse contacts, and name servers.</td></tr>
+          <tr><td><strong>DNSDumpster</strong></td><td>DNS Mapping</td><td>Visualizes DNS host records, MX/TXT entries, and subdomain topology.</td></tr>
+          <tr><td><strong>Shodan</strong></td><td>Internet Census</td><td>Queries pre-indexed service banners, open ports, and TLS certificates passively.</td></tr>
+          <tr><td><strong>Maltego</strong></td><td>Link Analysis</td><td>Runs transforms to graph relationships between domains, IPs, and entities.</td></tr>
+          <tr><td><strong>SpiderFoot</strong></td><td>Automation</td><td>Orchestrates 200+ OSINT modules for automated attack surface correlation.</td></tr>
+          <tr><td><strong>Google Dorks</strong></td><td>Search Index</td><td>Identifies exposed configuration files, directories, and public documents.</td></tr>
+          <tr><td><strong>Sherlock</strong></td><td>SOCMINT</td><td>Enumerates public username presence across hundreds of websites.</td></tr>
+          <tr><td><strong>Wappalyzer</strong></td><td>Fingerprinting</td><td>Detects CMS, web frameworks, analytics, and server technologies.</td></tr>
+        </tbody>
+      </table>
 
-      <h2>7. Challenges and Limitations</h2>
-      <p>OSINT investigations face challenges including misinformation, outdated cached records, false positives from automated tools, and privacy concerns when correlating personal data.</p>
+      <img class="inline-img" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&auto=format&fit=crop" alt="Intelligence Correlation and Analysis" />
 
-      <h2>8. Conclusion</h2>
-      <p>OSINT is a cornerstone of modern cybersecurity. When practiced ethically and methodically, it empowers defenders to proactively reduce their attack surface and respond effectively to emerging threats.</p>
+      <h2>7. Practical OSINT Investigation (Authorized Test Domain: <code>example.com</code>)</h2>
+      <p><strong>Objective:</strong> Conduct a reproducible, strictly passive OSINT assessment against the IANA-reserved test domain <code>example.com</code> to demonstrate registration, DNS, and email/subdomain tooling.</p>
+      <p><em>Note: Command outputs below are clearly labeled as illustrative examples for educational demonstration; live outputs vary over time.</em></p>
 
-      <h2>9. References (APA 7th Edition)</h2>
+      <h3>Step 1: Domain Registration Lookup (WHOIS)</h3>
+      <pre><code>$ whois example.com</code></pre>
+      <pre><code>[Illustrative Output]
+Domain Name: EXAMPLE.COM
+Registrar: RESERVED-Internet Assigned Numbers Authority
+Creation Date: 1995-08-14T04:00:00Z
+Name Server: A.IANA-SERVERS.NET
+Name Server: B.IANA-SERVERS.NET</code></pre>
+      <p><strong>Analysis:</strong> Confirms domain ownership, authoritative name servers, and domain age. In real assessments, newly registered domains often correlate with phishing campaigns.</p>
+
+      <h3>Step 2: Passive DNS Enumeration (<code>dig</code>)</h3>
+      <pre><code>$ dig example.com A +short
+$ dig example.com TXT +short</code></pre>
+      <pre><code>[Illustrative Output]
+93.184.215.14
+"v=spf1 -all"</code></pre>
+      <p><strong>Analysis:</strong> The <code>TXT</code> record <code>v=spf1 -all</code> indicates strict Sender Policy Framework enforcement—meaning no mail servers are authorized to send email for <code>example.com</code>, reducing spoofing risk.</p>
+
+      <h3>Step 3: Automated Subdomain &amp; Email Recon (<code>theHarvester</code>)</h3>
+      <pre><code>$ sudo apt install -y theharvester
+$ theHarvester -d example.com -b crtsh,bing</code></pre>
+      <p><strong>Security Implication:</strong> Querying <code>crtsh</code> (Certificate Transparency) reveals historical and active subdomains without sending a single packet to the target's web server. Suggested evidence screenshot: terminal output showing discovered hostnames and IP mappings.</p>
+
+      <h3>Step 4: Username Correlation (<code>Sherlock</code>) &amp; Tech Stack (<code>Wappalyzer</code>)</h3>
+      <pre><code>$ pip install sherlock-project
+$ sherlock example_test_handle --timeout 5</code></pre>
+      <p><strong>Analysis:</strong> Correlating handles across platforms must always be validated manually to avoid false positives from common usernames.</p>
+
+      <h2>8. Technical Evidence, Correlation &amp; Validation</h2>
+      <div class="diagram-box">
+        <svg viewBox="0 0 700 130" width="100%" role="img" aria-label="OSINT Intelligence Correlation Diagram">
+          <rect x="20" y="15" width="160" height="40" rx="8" fill="#0f172a" stroke="#22d3ee"/>
+          <text x="100" y="40" fill="#e2e8f0" font-size="13" text-anchor="middle">WHOIS / Registrar</text>
+          <rect x="20" y="75" width="160" height="40" rx="8" fill="#0f172a" stroke="#22d3ee"/>
+          <text x="100" y="100" fill="#e2e8f0" font-size="13" text-anchor="middle">CT Logs (crt.sh)</text>
+          <rect x="260" y="45" width="180" height="44" rx="8" fill="#164e63" stroke="#22d3ee"/>
+          <text x="350" y="72" fill="#fff" font-size="13" text-anchor="middle">Correlated Asset Graph</text>
+          <rect x="520" y="15" width="160" height="40" rx="8" fill="#0f172a" stroke="#22d3ee"/>
+          <text x="600" y="40" fill="#e2e8f0" font-size="13" text-anchor="middle">Shodan Banners</text>
+          <rect x="520" y="75" width="160" height="40" rx="8" fill="#0f172a" stroke="#22d3ee"/>
+          <text x="600" y="100" fill="#e2e8f0" font-size="13" text-anchor="middle">DNS / SPF / DMARC</text>
+          <line x1="180" y1="35" x2="260" y2="62" stroke="#22d3ee" stroke-width="1.5"/>
+          <line x1="180" y1="95" x2="260" y2="72" stroke="#22d3ee" stroke-width="1.5"/>
+          <line x1="520" y1="35" x2="440" y2="62" stroke="#22d3ee" stroke-width="1.5"/>
+          <line x1="520" y1="95" x2="440" y2="72" stroke="#22d3ee" stroke-width="1.5"/>
+        </svg>
+        <div class="diagram-cap">Figure 2: Correlating independent OSINT sources to validate findings and eliminate false positives.</div>
+      </div>
+
+      <h2>9. Real-World Cybersecurity Applications &amp; Attack Surface Analysis</h2>
+      <p>Organizations apply OSINT across threat intelligence, brand protection (detecting typosquatted phishing domains), vulnerability management (identifying exposed admin panels via CISA KEV advisories), and external attack surface management (CISA, 2023). Attackers misuse the exact same public exposures—such as leaked <code>.env</code> files or verbose PDF metadata—to plan initial access.</p>
+
+      <h2>10. Privacy, Legal, and Ethical Considerations</h2>
+      <p>Ethical OSINT requires strict adherence to scope, minimization of personally identifiable information (PII), and compliance with regional privacy legislation (such as GDPR). Public accessibility does not justify doxxing, harassment, or unauthorized credential testing.</p>
+
+      <h2>11. Challenges, Limitations, and False Positives</h2>
+      <p>Investigators must account for stale DNS/Shodan caches, automated scraper rate limits, deliberate disinformation, and username collisions in SOCMINT tools. Every finding should be corroborated across at least two independent sources.</p>
+
+      <h2>12. Recommendations and Security Best Practices</h2>
+      <ul>
+        <li>Audit public DNS, CT logs, and Shodan exposure quarterly to retire stale subdomains.</li>
+        <li>Enforce strict SPF, DKIM, and DMARC policies to prevent domain spoofing.</li>
+        <li>Strip EXIF/author metadata from public PDFs and marketing assets before publishing.</li>
+        <li>Configure <code>robots.txt</code> and authentication properly—never rely on obscurity for admin panels.</li>
+      </ul>
+
+      <h2>13. Conclusion</h2>
+      <p>Open Source Intelligence bridges the gap between public digital footprints and actionable security defense. By combining structured methodologies, multi-source correlation, and strict ethical boundaries, cybersecurity professionals can proactively shrink organizational attack surfaces.</p>
+
+      <h2>14. References</h2>
       <ul>
         <li>Bazzell, M. (2023). <em>Open Source Intelligence Techniques: Resources for Searching and Analyzing Online Information</em> (10th ed.). IntelTechniques.</li>
-        <li>NIST. (2018). <em>Framework for Improving Critical Infrastructure Cybersecurity</em>. National Institute of Standards and Technology. https://www.nist.gov/cyberframework</li>
-        <li>Paterva. (2024). <em>Maltego Documentation</em>. https://docs.maltego.com/</li>
-        <li>Shodan. (2024). <em>Shodan Help &amp; Documentation</em>. https://help.shodan.io/</li>
-        <li>Micallef, S. (2024). <em>SpiderFoot OSINT Automation</em>. https://www.spiderfoot.net/</li>
+        <li>Cybersecurity and Infrastructure Security Agency (CISA). (2023). <em>Cyber Hygiene Services &amp; Attack Surface Management</em>. https://www.cisa.gov/</li>
+        <li>MITRE. (2024). <em>MITRE ATT&amp;CK: Reconnaissance (TA0043)</em>. https://attack.mitre.org/tactics/TA0043/</li>
+        <li>National Institute of Standards and Technology (NIST). (2012). <em>SP 800-150: Guide to Cyber Threat Information Sharing</em>. https://csrc.nist.gov/</li>
+        <li>OWASP. (2023). <em>OWASP Web Security Testing Guide: Information Gathering</em>. https://owasp.org/</li>
+        <li>Paterva. (2024). <em>Maltego Official Documentation</em>. https://docs.maltego.com/</li>
+        <li>Shodan. (2024). <em>Shodan Help &amp; Search Filter Reference</em>. https://help.shodan.io/</li>
       </ul>
     </div>
   </article>
